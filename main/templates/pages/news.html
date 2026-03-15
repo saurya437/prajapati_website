@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/news.css' %}">
+
+<!-- HERO SECTION -->
+
+<section class="news-hero">
+
+<h1>Community News & Blogs</h1>
+
+<p>
+Latest updates about Prajapati community, Kumhar artisans
+and traditional Mitti Kala culture across India.
+</p>
+
+</section>
+
+
+<!-- FILTER BUTTONS -->
+
+<div class="news-filter">
+
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="मिट्टी कला">Mitti Kala</button>
+
+</div>
+
+
+
+<!-- TRENDING NEWS -->
+
+<section class="trending-section">
+
+<h2>Trending News</h2>
+
+<div class="trending-slider">
+
+{% for t in trending %}
+
+<div class="trend-card">
+
+<img src="{{ t.image|default:'https://images.unsplash.com/photo-1565193298357-cd0d1d4d8d5f?auto=format&fit=crop&w=800&q=60' }}" alt="news image">
+
+<h3>{{ t.title }}</h3>
+
+<a href="{{ t.source_link }}" target="_blank">
+Read Article →
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+<!-- NEWS GRID -->
+
+<section class="news-section">
+
+<div class="news-grid">
+
+{% for n in news_list %}
+
+<div class="news-card" data-category="{{ n.category }}">
+
+<img src="{{ n.image|default:'https://images.unsplash.com/photo-1565193298357-cd0d1d4d8d5f?auto=format&fit=crop&w=800&q=60' }}" alt="news image">
+
+<div class="news-content">
+
+<h3>{{ n.title }}</h3>
+
+<p>{{ n.description|truncatewords:25 }}</p>
+
+<div class="news-meta">
+
+<span class="date">
+{{ n.published_date|date:"d M Y" }}
+</span>
+
+<a href="{{ n.source_link }}" target="_blank">
+Read Full →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+<!-- FILTER SCRIPT -->
+
+<script>
+
+const buttons = document.querySelectorAll(".filter-btn")
+const cards = document.querySelectorAll(".news-card")
+
+buttons.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document.querySelector(".active").classList.remove("active")
+
+btn.classList.add("active")
+
+const filter = btn.dataset.filter
+
+cards.forEach(card=>{
+
+if(filter==="all" || card.dataset.category===filter){
+
+card.style.display="block"
+
+}else{
+
+card.style.display="none"
+
+}
+
+})
+
+})
+
+})
+
+</script>
+
+{% endblock %}

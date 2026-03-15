@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/donation.css' %}">
+
+<section class="donation-hero">
+
+<h1>Support Prajapati Foundation</h1>
+
+<p>
+
+Your contribution helps us support education,
+community programs and social development.
+
+</p>
+
+<button id="donate-btn">
+
+Donate Now
+
+</button>
+
+</section>
+
+
+
+<section class="donation-content">
+
+<h2>Why Your Donation Matters</h2>
+
+<div class="donation-cards">
+
+<div class="donation-card">
+
+<h3>Education Support</h3>
+
+<p>
+
+Your donations help students get guidance,
+scholarship awareness and career support.
+
+</p>
+
+</div>
+
+<div class="donation-card">
+
+<h3>Community Programs</h3>
+
+<p>
+
+We organize social events and support
+community development initiatives.
+
+</p>
+
+</div>
+
+<div class="donation-card">
+
+<h3>Helping Families</h3>
+
+<p>
+
+Financial help and awareness programs
+benefit families and students.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="donor-list">
+
+<h2>Our Supporters</h2>
+
+<div class="donor-grid">
+
+{% for d in donors %}
+
+<div class="donor-card">
+
+<h4>{{ d.name }}</h4>
+
+<p>₹ {{ d.amount }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+
+"key":"YOUR_RAZORPAY_KEY",
+
+"amount":"50000",
+
+"currency":"INR",
+
+"name":"Prajapati Foundation",
+
+"description":"Donation",
+
+"handler":function(response){
+
+alert("Payment Successful")
+
+}
+
+}
+
+var rzp = new Razorpay(options);
+
+document.getElementById("donate-btn").onclick=function(e){
+
+rzp.open();
+
+e.preventDefault();
+
+}
+
+</script>
+
+{% endblock %}

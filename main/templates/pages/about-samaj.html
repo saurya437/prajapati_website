@@ -1,0 +1,296 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Prajapati Samaj | History, Culture & Identity</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+  <style>
+    body{ padding-top:90px; }
+
+    /* HERO */
+    .about-hero{
+      min-height:65vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 20px 70px;
+      background:radial-gradient(circle at center,#00ffcc33,#0f2027);
+    }
+
+    .about-hero h1{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .about-hero p{
+      max-width:900px;
+      font-size:18px;
+      opacity:.85;
+      line-height:1.8;
+      margin:auto;
+    }
+
+    /* SECTION */
+    .about-section{
+      max-width:1200px;
+      margin:auto;
+      padding:100px 80px;
+    }
+
+    .about-section h2{
+      font-size:36px;
+      margin-bottom:25px;
+      text-align:center;
+    }
+
+    .about-section h3{
+      font-size:26px;
+      margin:35px 0 15px;
+    }
+
+    .about-section p{
+      font-size:16px;
+      line-height:2;
+      opacity:.85;
+      margin-bottom:18px;
+      text-align:justify;
+    }
+
+    /* GLASS BLOCK */
+    .glass{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(16px);
+      border-radius:28px;
+      padding:45px 40px;
+      margin-top:40px;
+      box-shadow:0 30px 80px rgba(0,0,0,0.45);
+    }
+
+    /* GRID */
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      margin-top:40px;
+    }
+
+    /* FACTS */
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+      margin-top:60px;
+    }
+
+    .fact{
+      text-align:center;
+      padding:35px 20px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.1);
+    }
+
+    .fact h4{
+      font-size:32px;
+      color:#00ffcc;
+    }
+
+    .fact span{
+      font-size:14px;
+      opacity:.85;
+    }
+
+    @media(max-width:1000px){
+      .grid-2{ grid-template-columns:1fr; }
+      .facts{ grid-template-columns:repeat(2,1fr); }
+      .about-section{ padding:70px 30px; }
+    }
+
+    @media(max-width:600px){
+      .facts{ grid-template-columns:1fr; }
+      .about-hero h1{ font-size:34px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/images/logo.png" class="logo">
+    <span class="brand">Prajapati Samaj</span>
+  </div>
+  <nav class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="join.html">Join</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="about-hero">
+  <div>
+    <h1>प्रजापति समाज</h1>
+    <p>
+      एक प्राचीन, सृजनशील और कर्मप्रधान समाज —
+      जिसकी पहचान मिट्टी से नहीं,  
+      बल्कि **सभ्यता के निर्माण** से जुड़ी हुई है।
+    </p>
+  </div>
+</section>
+
+<section class="about-section">
+  <h2>1. परिचय और सामाजिक पहचान</h2>
+
+  <p>
+    प्रजापति समाज भारत के सबसे प्राचीन समुदायों में से एक माना जाता है।
+    यह समाज ऐतिहासिक रूप से निर्माण, शिल्प, तकनीक और उपयोगी कला से जुड़ा रहा है।
+    “कुम्हार”, “कुलाल”, “प्रजापति” जैसे नाम इस समाज की
+    कर्मप्रधान पहचान को दर्शाते हैं।
+  </p>
+
+  <p>
+    समय के साथ समाज केवल पारंपरिक व्यवसायों तक सीमित नहीं रहा,
+    बल्कि शिक्षा, प्रशासन, राजनीति, विज्ञान और आधुनिक उद्योगों
+    में भी अपनी सक्रिय भागीदारी निभा रहा है।
+  </p>
+
+  <div class="glass">
+    <h3>2. “प्रजापति” नाम की उत्पत्ति</h3>
+    <p>
+      “प्रजापति” शब्द संस्कृत मूल का है —
+      “प्रजा” (सृष्टि) + “पति” (पालक)।
+      वैदिक साहित्य में प्रजापति को
+      सृष्टि का निर्माता और संरक्षक माना गया है।
+    </p>
+
+    <p>
+      समाज के लिए यह नाम केवल धार्मिक नहीं,
+      बल्कि **सांस्कृतिक और कर्मगत प्रतीक** है —
+      जो सृजन, अनुशासन और उत्तरदायित्व को दर्शाता है।
+    </p>
+  </div>
+
+  <div class="glass">
+    <h3>3. वैदिक और पौराणिक संदर्भ</h3>
+    <p>
+      ऋग्वेद, यजुर्वेद और ब्राह्मण ग्रंथों में
+      प्रजापति का उल्लेख सृष्टिकर्ता रूप में मिलता है।
+      पुराणों में उन्हें
+      समाज व्यवस्था, कृषि और निर्माण से जोड़ा गया है।
+    </p>
+  </div>
+
+  <div class="glass">
+    <h3>4. ऐतिहासिक विकास</h3>
+    <p>
+      सिंधु घाटी सभ्यता से लेकर मध्यकालीन भारत तक,
+      मिट्टी के बर्तन, ईंटें, जल-भंडारण संरचनाएँ
+      और वास्तु-आधारित निर्माण
+      इस समाज की तकनीकी समझ को दर्शाते हैं।
+    </p>
+
+    <p>
+      मध्यकाल में प्रजापति समाज
+      नगरों, किलों, मंदिरों और जल-प्रणालियों
+      के निर्माण से जुड़ा रहा।
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div class="glass">
+      <h3>5. शिल्प और तकनीकी ज्ञान</h3>
+      <p>
+        कुम्हार कला केवल मिट्टी के बर्तन बनाना नहीं,
+        बल्कि ताप, संरचना और उपयोगिता का विज्ञान है।
+        यह पीढ़ी-दर-पीढ़ी हस्तांतरित तकनीकी ज्ञान है।
+      </p>
+    </div>
+
+    <div class="glass">
+      <h3>6. भौगोलिक विस्तार</h3>
+      <p>
+        प्रजापति समाज उत्तर प्रदेश, राजस्थान,
+        गुजरात, मध्य प्रदेश, महाराष्ट्र,
+        बिहार और दक्षिण भारत के
+        अनेक क्षेत्रों में पाया जाता है।
+      </p>
+    </div>
+  </div>
+
+  <div class="glass">
+    <h3>7. सामाजिक संरचना और गोत्र</h3>
+    <p>
+      समाज में गोत्र प्रणाली सामाजिक अनुशासन,
+      विवाह व्यवस्था और पहचान का माध्यम रही है।
+      अलग-अलग क्षेत्रों में उपनाम
+      जैसे कुम्हार, कुलाल, प्रजापति,
+      समाज की विविधता को दर्शाते हैं।
+    </p>
+  </div>
+
+  <div class="glass">
+    <h3>8. आधुनिक भारत में योगदान</h3>
+    <p>
+      स्वतंत्रता संग्राम से लेकर
+      आधुनिक प्रशासन, शिक्षा और राजनीति तक
+      प्रजापति समाज ने निरंतर योगदान दिया है।
+    </p>
+  </div>
+
+  <div class="glass">
+    <h3>9. वर्तमान और भविष्य</h3>
+    <p>
+      आज समाज शिक्षा, संगठन और
+      सामाजिक जागरूकता के माध्यम से
+      अपने भविष्य को सशक्त बना रहा है।
+      एकजुटता, नेतृत्व और आधुनिक सोच
+      ही समाज की सबसे बड़ी पूँजी है।
+    </p>
+  </div>
+
+  <div class="glass">
+  <h3>🌍 पर्यावरण और स्थिर विकास में प्रजापति समाज</h3>
+
+  <p>
+    प्रजापति समाज का मूल दर्शन प्रकृति के साथ संतुलन पर आधारित रहा है।
+    मिट्टी, जल, अग्नि और वायु — इन चारों तत्वों के साथ कार्य करना
+    इस समाज की दैनिक जीवन शैली का हिस्सा रहा है।
+  </p>
+
+  <p>
+    आधुनिक समय में जहाँ पर्यावरण संकट वैश्विक चुनौती बन चुका है,
+    वहीं प्रजापति समाज की पारंपरिक तकनीकें
+    sustainable development का प्राकृतिक मॉडल प्रस्तुत करती हैं।
+  </p>
+
+  <p>
+    मिट्टी के बर्तन, प्राकृतिक निर्माण सामग्री,
+    और eco-friendly उत्पाद आज फिर से प्रासंगिक हो रहे हैं,
+    जो इस समाज की दूरदर्शिता को सिद्ध करते हैं।
+  </p>
+</div>
+
+
+  <div class="facts">
+    <div class="fact"><h4>5000+</h4><span>वर्ष पुरानी विरासत</span></div>
+    <div class="fact"><h4>20+</h4><span>राज्यों में उपस्थिति</span></div>
+    <div class="fact"><h4>100+</h4><span>पारंपरिक कला रूप</span></div>
+    <div class="fact"><h4>∞</h4><span>भविष्य की संभावनाएँ</span></div>
+  </div>
+
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    © 2026 Prajapati Samaj • All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

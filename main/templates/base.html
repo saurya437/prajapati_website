@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}Prajapati Foundation{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/home.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/join.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/about.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/volunteers.css' %}"> 
+<link rel="stylesheet" href="{% static 'assets/css/gallery.css' %}">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+</head>
+
+<body>
+
+{% include 'components/navbar.html' %}
+
+{% block content %}
+
+{% endblock %}
+
+{% include 'components/footer.html' %}
+
+<script src="{% static 'assets/js/animation.js' %}"></script>
+<script src="{% static 'assets/js/navbar.js' %}"></script>
+</body>
+
+</html>

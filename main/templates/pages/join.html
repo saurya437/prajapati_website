@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="join-section">
+
+<div class="join-wrapper">
+
+<!-- LEFT CONTENT -->
+
+<div class="join-content">
+
+<img src="{% static 'assets/images/logo.png' %}" class="join-logo">
+
+<h2>Join Prajapati Foundation</h2>
+
+<p>
+
+Become part of a mission that empowers Prajapati
+community through education, artisan support and
+social unity.
+
+</p>
+
+</div>
+
+
+<!-- FORM -->
+
+<div class="join-card">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="input-box">
+
+<input type="text" name="name" required>
+
+<label>Full Name</label>
+
+</div>
+
+
+<div class="input-box">
+
+<input type="email" name="email">
+
+<label>Email Address</label>
+
+</div>
+
+
+<div class="input-box">
+
+<input type="tel" name="phone">
+
+<label>Phone Number</label>
+
+</div>
+
+
+<div class="input-box">
+
+<input type="text" name="city">
+
+<label>Your City</label>
+
+</div>
+
+
+<div class="input-box">
+
+<textarea name="contribution"></textarea>
+
+<label>How do you want to contribute?</label>
+
+</div>
+
+
+<div class="photo-upload">
+
+<label>Upload Photo</label>
+
+<input type="file" name="photo" id="photoInput">
+
+<img id="preview">
+
+</div>
+
+
+<button type="submit" class="join-btn">
+
+Submit Application
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+{% if messages %}
+
+<div class="success-popup" id="successPopup">
+
+<div class="popup-box">
+
+<h3>🎉 Application Submitted</h3>
+
+<p>Thank you for joining Prajapati Foundation.</p>
+
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+<script src="{% static 'assets/js/join.js' %}"></script>
+
+{% endblock %}

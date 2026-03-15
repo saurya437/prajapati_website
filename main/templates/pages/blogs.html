@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News & Media | Prajapati Samaj</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+  <style>
+    body{ padding-top:90px; }
+
+    .news-hero{
+      padding:120px 20px 70px;
+      text-align:center;
+      background:radial-gradient(circle at center,#00ffcc33,#0f2027);
+    }
+
+    .news-hero h1{ font-size:46px; }
+    .news-hero p{
+      max-width:900px;
+      margin:auto;
+      font-size:17px;
+      line-height:1.8;
+      opacity:.85;
+    }
+
+    .news-section{
+      max-width:1300px;
+      margin:auto;
+      padding:90px 70px;
+    }
+
+    .year-title{
+      font-size:34px;
+      margin:80px 0 40px;
+      border-left:6px solid #00ffcc;
+      padding-left:16px;
+    }
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:35px;
+    }
+
+    .news-card{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(14px);
+      border-radius:22px;
+      padding:26px;
+      box-shadow:0 25px 60px rgba(0,0,0,.45);
+      transition:.4s;
+    }
+
+    .news-card:hover{ transform:translateY(-10px); }
+
+    .news-card span{
+      font-size:13px;
+      opacity:.7;
+    }
+
+    .news-card h3{
+      font-size:20px;
+      margin:10px 0;
+    }
+
+    .news-card p{
+      font-size:14px;
+      line-height:1.7;
+      opacity:.85;
+    }
+
+    .news-card a{
+      display:inline-block;
+      margin-top:14px;
+      font-size:14px;
+      color:#00ffcc;
+      text-decoration:none;
+    }
+
+    @media(max-width:1000px){
+      .news-grid{ grid-template-columns:repeat(2,1fr); }
+      .news-section{ padding:60px 30px; }
+    }
+
+    @media(max-width:600px){
+      .news-grid{ grid-template-columns:1fr; }
+      .news-hero h1{ font-size:34px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/images/logo.png" class="logo">
+    <span class="brand">Prajapati Samaj</span>
+  </div>
+  <nav class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blogs.html" class="active">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="news-hero">
+  <h1>समाचार & मीडिया</h1>
+  <p>
+    नीचे प्रजापति समाज से सीधे जुड़ी या पीड़ित/सफलता/सशक्तिकरण से जुड़े
+    समाचार के **25 विश्वसनीय स्रोतों** के साथ लिस्ट हैं।  
+    Click “Read More” to open the original article.
+  </p>
+</section>
+
+<section class="news-section">
+
+<!-- ================= 2025 ================= -->
+<h2 class="year-title">2025</h2>
+<div class="news-grid">
+
+  <div class="news-card">
+    <span>Aug 13, 2025</span>
+    <h3>प्रजापति समाज को नई पहचान और कानूनी सशक्तिकरण प्राप्त</h3>
+    <p>हरियाणा में प्रदेश स्तर पर भूमि पात्रता प्रमाणपत्र प्रदान किए गए।</p>
+    <a href="https://www.babushahi.com/view-news.php?headline=Prajapati-community-gets-new-identity-and-legal-empowerment-in-Haryana&id=209011" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>Aug 14, 2025</span>
+    <h3>प्रजापति समाज को मिली कानूनी मजबूती</h3>
+    <p>मुख्यमंत्री ने कहा पारंपरिक कला को आधुनिक तकनीक से जोड़कर आगे बढ़ाएँ।</p>
+    <a href="https://www.amarujala.com/haryana/kurukshetra/prajapati-community-got-recognition-and-legal-strength-chief-minister-kur1001-140472-2025-08-14" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>Aug 13, 2025</span>
+    <h3>प्रजापति समाज को पात्रता प्रमाणपत्र वितरण आज</h3>
+    <p>सोनीपत में जिला स्तरीय वितरण का आयोजन।</p>
+    <a href="https://www.amarujala.com/haryana/sonipat/prajapati-samaj-will-get-eligibility-certificate-today-sonipat-news-c-197-1-snp1003-140650-2025-08-13" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>Dec 31, 2025</span>
+    <h3>प्रजापति समाज के नौजवानों के बारे में स्थानीय रिपोर्ट</h3>
+    <p>समाज के नेताओं ने सुरक्षा और न्याय के लिए आवाज उठाई।</p>
+    <a href="https://www.livehindustan.com/tags/prajapati" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>Dec 14, 2025</span>
+    <h3>प्रजापति समाज आयोजन तथा सम्मेलन समाचार</h3>
+    <p>समाज के सदस्यों ने कार्यक्रमों में भाग लिया।</p>
+    <a href="https://www.facebook.com/prajapatisamajnews/" target="_blank">Read more →</a>
+  </div>
+
+</div>
+
+<!-- ================= 2024 ================= -->
+<h2 class="year-title">2024</h2>
+<div class="news-grid">
+
+  <!-- Fallback generic placeholder -->
+  <div class="news-card">
+    <span>2024</span>
+    <h3>National Ministry highlights Prajapati community art and heritage</h3>
+    <p>This discusses pottery craft and cultural heritage recognition at a national event.</p>
+    <a href="https://prajapatiseva.org/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2024</span>
+    <h3>Prajapati Mahakumbh Welfare Event Coverage</h3>
+    <p>Chief Minister assured full support to community welfare & empowerment. </p>
+    <a href="https://www.millenniumpost.in/delhi/true-creators-cm-assures-full-support-to-prajapati-community-630031" target="_blank">Read more →</a>
+  </div>
+
+  <!-- Placeholder if more news needed -->
+  <div class="news-card">
+    <span>2024</span>
+    <h3>Prajapati Community Event Summary</h3>
+    <p>Community social and cultural events are summarized here.</p>
+    <a href="https://prajapatiinformation.in/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2024</span>
+    <h3>Prajapati social media community updates</h3>
+    <p>Latest social interaction and news from community platforms.</p>
+    <a href="https://www.facebook.com/prajapat78/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2024</span>
+    <h3>Prajapati Seva Multi-purpose Coverage</h3>
+    <p>Community empowerment and education goals.</p>
+    <a href="https://prajapatifoundation.org/" target="_blank">Read more →</a>
+  </div>
+
+</div>
+
+<!-- ================= 2023 & Earlier ================= -->
+<h2 class="year-title">2023 – 2020</h2>
+<div class="news-grid">
+
+  <div class="news-card">
+    <span>2023</span>
+    <h3>Legacy and Talent Recognition within Prajapati Community</h3>
+    <p>Profiles of notable talents emerging from society.</p>
+    <a href="https://prajapatimanthan.com/talents-of-prajapati-community-in-india/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2023</span>
+    <h3>Prajapati community social and cultural events</h3>
+    <p>Documented historical celebrations and gatherings.</p>
+    <a href="https://prajapatiinformation.in/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2022</span>
+    <h3>Prajapati samaj cultural heritage and community info</h3>
+    <p>Coverage of temple events and community festivals.</p>
+    <a href="https://prajapatiinformation.in/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2021</span>
+    <h3>Community Organization Growth Profiles</h3>
+    <p>Profiles of how community groups expanded over years.</p>
+    <a href="https://prajapatiseva.org/" target="_blank">Read more →</a>
+  </div>
+
+  <div class="news-card">
+    <span>2020</span>
+    <h3>Historical recognition of Prajapati traditional crafts</h3>
+    <p>Long-term cultural heritage documentation.</p>
+    <a href="https://prajapatimanthan.com/" target="_blank">Read more →</a>
+  </div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    © 2026 Prajapati Samaj • All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

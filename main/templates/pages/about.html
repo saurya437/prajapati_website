@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | Prajapati Foundation{% endblock %}
+
+{% block content %}
+
+<section class="members-section">
+
+<h1 class="section-title">Management Committee</h1>
+
+<div class="members-grid">
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m1.jpg' %}">
+<h3>अवधेश कुमार</h3>
+<p>अध्यक्ष</p>
+<p>समाजसेवी</p>
+<span>📞 9839882438</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m2.jpg' %}">
+<h3>अनिल कुमार प्रजापति</h3>
+<p>उपाध्यक्ष</p>
+<p>वकील</p>
+<span>📞 9455540475</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m3.jpg' %}">
+<h3>आदेश प्रजापति</h3>
+<p>उपाध्यक्ष</p>
+<p>समाजसेवी</p>
+<span>📞 9721504635</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m4.jpg' %}">
+<h3>रोहित</h3>
+<p>सचिव</p>
+<p>समाजसेवी</p>
+<span>📞 9119817043</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m5.jpg' %}">
+<h3>वीरेन्द्र प्रजापति</h3>
+<p>कोषाध्यक्ष</p>
+<p>व्यापार</p>
+<span>📞 9807350691</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m6.jpg' %}">
+<h3>सतीश चन्द्र</h3>
+<p>संगठन मंत्री</p>
+<p>कृषि</p>
+<span>📞 9450069226</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m7.jpg' %}">
+<h3>राजेश</h3>
+<p>प्रचार मंत्री</p>
+<p>व्यापार</p>
+<span>📞 7565912155</span>
+</div>
+
+<div class="member-card">
+<img src="{% static 'assets/images/members/m8.jpg' %}">
+<h3>अनिल कुमार</h3>
+<p>विधिक सलाहकार</p>
+<p>वकालत</p>
+<span>📞 9839934670</span>
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="volunteer-section">
+
+<h2 class="section-title">Our Volunteers</h2>
+
+<div class="volunteer-grid">
+
+{% for v in volunteers %}
+
+<div class="volunteer-card">
+
+<img src="{{ v.photo.url }}">
+
+<h4>{{ v.name }}</h4>
+
+<p>{{ v.city }}</p>
+
+<small>{{ v.contribution }}</small>
+
+</div>
+
+{% empty %}
+
+<p class="no-volunteer">No volunteers yet</p>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Prajapati Foundation{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="hero-slider">
+
+{% for img in images %}
+
+<div class="slide {% if forloop.first %}active{% endif %}"
+style="background-image:url('{{ img.image.url }}')">
+</div>
+
+{% empty %}
+
+<div class="slide active"
+style="background-image:url('{% static "assets/images/hero.jpg" %}')">
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<h1>Prajapati Foundation</h1>
+
+<p>
+Empowering Prajapati community through education and unity
+</p>
+
+<div class="hero-buttons">
+
+<a href="/join/" class="btn-main">Join Us</a>
+
+<a href="/donation/" class="btn-outline">Donate</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- SERVICES SECTION -->
+
+<section class="services">
+
+<h2 class="section-title">Our Initiatives</h2>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<h3>Education Support</h3>
+
+<p>Helping students through mentorship and guidance.</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Government Schemes</h3>
+
+<p>Helping people access government benefits.</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Artisan Support</h3>
+
+<p>Supporting Prajapati pottery artisans.</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Community Events</h3>
+
+<p>Organizing programs that strengthen unity.</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Volunteer Program</h3>
+
+<p>Join our mission and help the community grow.</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Donations</h3>
+
+<p>Support our social initiatives through donations.</p>
+
+</div>
+<div class="feature-card">
+
+<h3>News & Blogs</h3>
+
+<p>
+
+Latest updates about Prajapati community,
+kumhar artisans and mitti kala culture.
+
+</p>
+
+<a href="/news/">Explore News</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Become a Volunteer</h2>
+
+<p>Join Prajapati Foundation and help empower our community.</p>
+
+<a href="/join/" class="btn-main">Join Now</a>
+
+</section>
+
+<script src="{% static 'assets/js/home.js' %}"></script>
+
+{% endblock %}

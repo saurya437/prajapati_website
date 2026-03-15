@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gallery | Prajapati Foundation{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/gallery.css' %}">
+
+<section class="gallery-section">
+
+<div class="container">
+
+<h1 class="gallery-title">Our Gallery</h1>
+
+<p class="gallery-subtitle">
+
+Community activities and moments from Prajapati Foundation.
+
+</p>
+
+<div class="gallery-grid">
+
+{% for img in images %}
+
+<div class="gallery-card">
+
+<img src="{{ img.image.url }}" alt="{{ img.title }}">
+
+<div class="gallery-content">
+
+<h4>{{ img.title }}</h4>
+
+<div class="gallery-buttons">
+
+<a href="{{ img.image.url }}" target="_blank" class="view-btn">
+
+View
+
+</a>
+
+<a href="{{ img.image.url }}" download class="download-btn">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

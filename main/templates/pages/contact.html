@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | Prajapati Foundation{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/contact.css' %}">
+
+<section class="contact-section">
+
+<div class="container contact-layout">
+
+<!-- LEFT CONTENT -->
+
+<div class="contact-content">
+
+<h1>Contact Prajapati Foundation</h1>
+
+<div class="contact-cards">
+
+<div class="info-card">
+
+<h3>Student Support</h3>
+
+<p>Guidance for education, scholarships and career planning.</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>Community Programs</h3>
+
+<p>Participate in social and community development initiatives.</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>Volunteer Opportunities</h3>
+
+<p>Join Prajapati Foundation and contribute to society.</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FORM -->
+
+<div class="contact-form-card">
+
+<img src="{% static 'assets/images/logo.png' %}" class="contact-logo">
+
+<h2>Contact Us</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email">
+
+<input type="tel" name="phone" placeholder="Phone">
+
+<input type="text" name="subject" placeholder="Subject">
+
+<textarea name="message" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SOCIAL LINKS -->
+
+<section class="contact-social">
+
+<h2>Connect With Us</h2>
+
+<div class="social-links">
+
+<a href="mailto:info@prajapatifoundation.org">Mail</a>
+
+<a href="https://instagram.com" target="_blank">Instagram</a>
+
+<a href="https://facebook.com" target="_blank">Facebook</a>
+
+<a href="https://wa.me/919839882438" target="_blank">WhatsApp</a>
+
+</div>
+
+</section>
+
+
+{% if messages %}
+
+<div class="popup">
+
+<div class="popup-box">
+
+<h3>Message Sent</h3>
+
+<p>Thank you for contacting us.</p>
+
+<button onclick="this.parentElement.parentElement.style.display='none'">
+
+OK
+
+</button>
+
+</div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

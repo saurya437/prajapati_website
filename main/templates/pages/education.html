@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Education Support | Prajapati Foundation{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/education.css' %}">
+
+<section class="edu-hero">
+    <div class="edu-hero-overlay"></div>
+    <div class="container edu-hero-content">
+        <div class="hero-badge">Education Support Program</div>
+        <h1>Helping Students Build a Better Future</h1>
+        <p>
+            Prajapati Foundation supports students through guidance, scholarship awareness,
+            mentoring, and educational assistance so that no learner is left behind.
+        </p>
+        <a href="#student-form" class="hero-btn">Request Student Help</a>
+    </div>
+</section>
+
+<section class="edu-content-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>How We Support Students</h2>
+            <p>Our education mission is focused on real help, practical guidance, and long-term growth.</p>
+        </div>
+
+        <div class="edu-card-grid">
+            <div class="edu-info-card reveal">
+                <div class="card-icon">🎓</div>
+                <h3>Academic Guidance</h3>
+                <p>
+                    Prajapati Foundation believes that education is the strongest path toward confidence,
+                    independence, and social upliftment. Many students have ability and dedication, but
+                    they often do not receive the right guidance at the right time. Through our education
+                    support initiative, we help students understand the options available after school,
+                    graduation, diploma, and competitive exam stages so they can make informed decisions.
+                </p>
+            </div>
+
+            <div class="edu-info-card reveal">
+                <div class="card-icon">📘</div>
+                <h3>Career Awareness</h3>
+                <p>
+                    A large number of students remain confused about career direction because they are not
+                    exposed to proper counseling. We guide learners regarding courses, entrance exams,
+                    college choices, government opportunities, and skill-based career paths. This support
+                    is especially useful for students who are first-generation learners and need a trusted
+                    platform to ask questions without hesitation.
+                </p>
+            </div>
+
+            <div class="edu-info-card reveal">
+                <div class="card-icon">💡</div>
+                <h3>Scholarship & Scheme Help</h3>
+                <p>
+                    Many deserving students miss scholarships and educational schemes simply because they
+                    do not know when or how to apply. Our team shares information about scholarship options,
+                    document requirements, and useful government programs that can reduce the financial burden
+                    on families. By spreading awareness, we help students continue their education with more confidence.
+                </p>
+            </div>
+
+            <div class="edu-info-card reveal">
+                <div class="card-icon">🧭</div>
+                <h3>Mentorship & Direction</h3>
+                <p>
+                    Education is not only about marks. It is also about direction, discipline, and mindset.
+                    We encourage students to stay focused, improve communication, choose a healthy routine,
+                    and prepare for life beyond the classroom. Through conversations and mentoring, we try
+                    to make students feel supported rather than isolated in their journey.
+                </p>
+            </div>
+
+            <div class="edu-info-card reveal">
+                <div class="card-icon">🤝</div>
+                <h3>Support for Needy Students</h3>
+                <p>
+                    Some students face personal, financial, or family-related difficulties that affect their
+                    studies. Our goal is to listen carefully and guide them toward practical help. Whether a
+                    student needs educational direction, emotional encouragement, or information about resources,
+                    we want to create a support system that is approachable, respectful, and action-oriented.
+                </p>
+            </div>
+
+            <div class="edu-info-card reveal">
+                <div class="card-icon">🌱</div>
+                <h3>Our Long-Term Vision</h3>
+                <p>
+                    We want students to believe that their background does not limit their future. Prajapati
+                    Foundation is building an educational support ecosystem where learners can ask for help,
+                    gain clarity, and move ahead with purpose. If you are a student and need guidance, you can
+                    submit the form below. Our team will review your request and connect with you as soon as possible.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="student-form-section" id="student-form">
+    <div class="container form-layout">
+
+        <div class="form-side-content reveal">
+            <img src="{% static 'assets/images/logo.png' %}" alt="Prajapati Foundation Logo" class="edu-form-logo">
+            <h2>Student Help Request Form</h2>
+            <p>
+                If you need help related to studies, scholarships, career guidance, exam preparation,
+                college selection, or educational planning, fill out this form. Our team will review your
+                request and try to guide you in the best possible way.
+            </p>
+
+            <div class="mini-points">
+                <div class="mini-point">✔ Scholarship guidance support</div>
+                <div class="mini-point">✔ Career and course direction</div>
+                <div class="mini-point">✔ Help for students in need</div>
+                <div class="mini-point">✔ Trusted community guidance</div>
+            </div>
+        </div>
+
+        <div class="student-form-card reveal">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address">
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="city" placeholder="City" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="education_level" placeholder="Education Level (e.g. Class 12 / B.Tech / B.Pharm)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="help_type" placeholder="Type of Help Needed" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea name="message" placeholder="Explain your education problem or support request" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% if messages %}
+<div class="success-popup" id="successPopup">
+    <div class="success-box">
+        <div class="popup-icon">✅</div>
+        <h3>Request Submitted Successfully</h3>
+        <p>Your education help request has been received. Our team will connect with you soon.</p>
+        <button type="button" onclick="closePopup()">OK</button>
+    </div>
+</div>
+{% endif %}
+
+<script src="{% static 'assets/js/education.js' %}"></script>
+
+{% endblock %}

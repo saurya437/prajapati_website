@@ -1,0 +1,487 @@
+html {
+    scroll-behavior: smooth;
+}
+
+.education-page-spacer {
+    height: 0;
+}
+
+.edu-hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 80px;
+    background:
+        linear-gradient(135deg, rgba(24, 54, 39, 0.80), rgba(44, 122, 63, 0.70)),
+        url("../images/hero.jpg") center/cover no-repeat;
+    overflow: hidden;
+}
+
+.edu-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.16), transparent 35%);
+    animation: pulseGlow 5s infinite ease-in-out;
+}
+
+.edu-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.35));
+}
+
+.edu-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 860px;
+    color: #fff;
+    animation: fadeUp 1s ease;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(8px);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.edu-hero-content h1 {
+    font-size: 56px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.edu-hero-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 28px;
+    opacity: 0.95;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f6f4a;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
+}
+
+.edu-content-section {
+    padding: 90px 0;
+    background: linear-gradient(180deg, #f5fbf7, #eef6f0);
+}
+
+.container {
+    width: 90%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 46px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    color: #1d6b47;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #5c6b63;
+    font-size: 16px;
+}
+
+.edu-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.edu-info-card {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(44,122,63,0.10);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 14px 35px rgba(28, 55, 40, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.edu-info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 22px 46px rgba(28, 55, 40, 0.14);
+    border-color: rgba(44,122,63,0.24);
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #dff5e6, #c9edd6);
+    font-size: 28px;
+}
+
+.edu-info-card h3 {
+    font-size: 22px;
+    color: #214c38;
+    margin-bottom: 12px;
+}
+
+.edu-info-card p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #55635c;
+}
+
+.student-form-section {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: stretch;
+}
+
+.form-side-content,
+.student-form-card {
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 16px 40px rgba(19, 53, 34, 0.08);
+}
+
+.form-side-content {
+    background: linear-gradient(135deg, #1f6f4a, #2f8f5f);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-side-content::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -50px;
+    top: -50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+}
+
+.edu-form-logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    margin-bottom: 16px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.form-side-content h2 {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.form-side-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    opacity: 0.96;
+    margin-bottom: 20px;
+}
+
+.mini-points {
+    display: grid;
+    gap: 12px;
+}
+
+.mini-point {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+}
+
+.student-form-card {
+    background: #f8fcf9;
+    border: 1px solid rgba(44,122,63,0.10);
+}
+
+.student-form-card form {
+    display: grid;
+    gap: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #dbe8de;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2c7a3f;
+    box-shadow: 0 0 0 4px rgba(44,122,63,0.10);
+    transform: translateY(-1px);
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.submit-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1f6f4a, #36a86a);
+    box-shadow: 0 14px 30px rgba(44,122,63,0.22);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 35px rgba(44,122,63,0.28);
+}
+
+.success-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 18, 12, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    animation: fadeIn 0.35s ease;
+}
+
+.success-box {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 34px 26px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    animation: popupUp 0.4s ease;
+}
+
+.popup-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.success-box h3 {
+    font-size: 28px;
+    color: #1f6f4a;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    color: #5e6a63;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.success-box button {
+    border: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1f6f4a, #36a86a);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes popupUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 1100px) {
+    .edu-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .edu-hero {
+        min-height: auto;
+        padding: 110px 16px 70px;
+    }
+
+    .edu-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .edu-hero-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .edu-card-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .edu-info-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .form-side-content,
+    .student-form-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .form-side-content h2 {
+        font-size: 26px;
+    }
+
+    .edu-form-logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .submit-btn {
+        border-radius: 14px;
+    }
+
+    .success-box {
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+
+    .success-box h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 92%;
+    }
+
+    .edu-hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-badge {
+        font-size: 12px;
+        padding: 8px 14px;
+    }
+
+    .edu-info-card h3 {
+        font-size: 20px;
+    }
+
+    .edu-info-card p,
+    .form-side-content p,
+    .mini-point,
+    .success-box p {
+        font-size: 14px;
+    }
+}

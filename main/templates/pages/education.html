@@ -3,171 +3,167 @@
 
 {% block title %}Education Support | Prajapati Foundation{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/education.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<link rel="stylesheet" href="{% static 'assets/css/education.css' %}">
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="tag">Education Support</span>
+    <h1>Padhna Hai, Badhna Hai</h1>
+    <p>Prajapati Foundation har student ko scholarship guidance, career direction aur mentorship deta hai.</p>
+    <div style="margin-top:20px">
+      <a href="#student-form" class="btn btn-amber">Madad Maangein ↓</a>
+    </div>
+  </div>
+</section>
 
-<section class="edu-hero">
-    <div class="edu-hero-overlay"></div>
-    <div class="container edu-hero-content">
-        <div class="hero-badge">Education Support Program</div>
-        <h1>Helping Students Build a Better Future</h1>
+<!-- SUPPORT CARDS -->
+<section class="edu-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">How We Help</span>
+      <h2>Hum Kis Tarah Madad Karte Hain</h2>
+    </div>
+
+    <div class="edu-cards-grid">
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">🎓</div>
+        <h3>Academic Guidance</h3>
+        <p>School ke baad, graduation ke baad kya karein — yeh confusion hum door karte hain. Sahi raah dikhate hain.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">📘</div>
+        <h3>Career Awareness</h3>
+        <p>Courses, entrance exams, college choices, government opportunities — first-generation learners ke liye trusted platform.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">💡</div>
+        <h3>Scholarship Help</h3>
+        <p>Kai deserving students sirf jaankari ke abhav mein scholarship miss kar dete hain. Hum woh gap fill karte hain.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">🧭</div>
+        <h3>Mentorship</h3>
+        <p>Marks se zyada — direction, discipline aur mindset. Students ko isolated feel na ho, isliye hum unke saath hain.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">🤝</div>
+        <h3>Needy Students Support</h3>
+        <p>Personal, financial ya family difficulties se affected students ke liye practical help aur emotional support.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="ec-icon">🌱</div>
+        <h3>Long-term Vision</h3>
+        <p>Background future limit na kare — yeh hamara sapna hai. Ek support ecosystem jo approachable, respectful aur action-oriented ho.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="edu-form-section" id="student-form">
+  <div class="container">
+    <div class="edu-form-layout">
+
+      <!-- Side content -->
+      <div class="edu-side reveal">
+        <img src="{% static 'assets/images/logo.png' %}" class="edu-form-logo" alt="Logo">
+        <h2>Student Help Request Form</h2>
         <p>
-            Prajapati Foundation supports students through guidance, scholarship awareness,
-            mentoring, and educational assistance so that no learner is left behind.
+          Agar aapko studies, scholarship, career guidance, exam preparation ya college selection mein
+          madad chahiye toh yeh form bharein. Hamari team aapse jald sampark karegi.
         </p>
-        <a href="#student-form" class="hero-btn">Request Student Help</a>
+        <div class="mini-points">
+          <div class="mini-point">✔ Scholarship guidance support</div>
+          <div class="mini-point">✔ Career aur course direction</div>
+          <div class="mini-point">✔ Zarooratmand students ke liye madad</div>
+          <div class="mini-point">✔ Trusted community guidance</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="edu-form-card reveal">
+        <h3>Apni Request Bhejein</h3>
+        <form method="POST" class="edu-form-inner" autocomplete="on">
+          {% csrf_token %}
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="e_name">Full Name *</label>
+              <input class="input-field" type="text" id="e_name" name="name"
+                     placeholder="Aapka naam" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="e_phone">Phone *</label>
+              <input class="input-field" type="tel" id="e_phone" name="phone"
+                     placeholder="Mobile number" required autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="e_email">Email</label>
+              <input class="input-field" type="email" id="e_email" name="email"
+                     placeholder="Email address" autocomplete="email" inputmode="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="e_city">City *</label>
+              <input class="input-field" type="text" id="e_city" name="city"
+                     placeholder="Aapka shahar" required autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="e_edu">Education Level *</label>
+            <input class="input-field" type="text" id="e_edu" name="education_level"
+                   placeholder="e.g. Class 12 / B.Tech / B.Pharm" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="e_help">Type of Help Needed *</label>
+            <input class="input-field" type="text" id="e_help" name="help_type"
+                   placeholder="Scholarship / Career / Admission..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="e_msg">Apni Baat Likhein *</label>
+            <textarea class="input-field" id="e_msg" name="message"
+                      placeholder="Aapki problem ya request detail mein likhein..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Submit Request 🎓
+          </button>
+        </form>
+      </div>
+
     </div>
+  </div>
 </section>
 
-<section class="edu-content-section">
-    <div class="container">
-        <div class="section-heading">
-            <h2>How We Support Students</h2>
-            <p>Our education mission is focused on real help, practical guidance, and long-term growth.</p>
-        </div>
-
-        <div class="edu-card-grid">
-            <div class="edu-info-card reveal">
-                <div class="card-icon">🎓</div>
-                <h3>Academic Guidance</h3>
-                <p>
-                    Prajapati Foundation believes that education is the strongest path toward confidence,
-                    independence, and social upliftment. Many students have ability and dedication, but
-                    they often do not receive the right guidance at the right time. Through our education
-                    support initiative, we help students understand the options available after school,
-                    graduation, diploma, and competitive exam stages so they can make informed decisions.
-                </p>
-            </div>
-
-            <div class="edu-info-card reveal">
-                <div class="card-icon">📘</div>
-                <h3>Career Awareness</h3>
-                <p>
-                    A large number of students remain confused about career direction because they are not
-                    exposed to proper counseling. We guide learners regarding courses, entrance exams,
-                    college choices, government opportunities, and skill-based career paths. This support
-                    is especially useful for students who are first-generation learners and need a trusted
-                    platform to ask questions without hesitation.
-                </p>
-            </div>
-
-            <div class="edu-info-card reveal">
-                <div class="card-icon">💡</div>
-                <h3>Scholarship & Scheme Help</h3>
-                <p>
-                    Many deserving students miss scholarships and educational schemes simply because they
-                    do not know when or how to apply. Our team shares information about scholarship options,
-                    document requirements, and useful government programs that can reduce the financial burden
-                    on families. By spreading awareness, we help students continue their education with more confidence.
-                </p>
-            </div>
-
-            <div class="edu-info-card reveal">
-                <div class="card-icon">🧭</div>
-                <h3>Mentorship & Direction</h3>
-                <p>
-                    Education is not only about marks. It is also about direction, discipline, and mindset.
-                    We encourage students to stay focused, improve communication, choose a healthy routine,
-                    and prepare for life beyond the classroom. Through conversations and mentoring, we try
-                    to make students feel supported rather than isolated in their journey.
-                </p>
-            </div>
-
-            <div class="edu-info-card reveal">
-                <div class="card-icon">🤝</div>
-                <h3>Support for Needy Students</h3>
-                <p>
-                    Some students face personal, financial, or family-related difficulties that affect their
-                    studies. Our goal is to listen carefully and guide them toward practical help. Whether a
-                    student needs educational direction, emotional encouragement, or information about resources,
-                    we want to create a support system that is approachable, respectful, and action-oriented.
-                </p>
-            </div>
-
-            <div class="edu-info-card reveal">
-                <div class="card-icon">🌱</div>
-                <h3>Our Long-Term Vision</h3>
-                <p>
-                    We want students to believe that their background does not limit their future. Prajapati
-                    Foundation is building an educational support ecosystem where learners can ask for help,
-                    gain clarity, and move ahead with purpose. If you are a student and need guidance, you can
-                    submit the form below. Our team will review your request and connect with you as soon as possible.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="student-form-section" id="student-form">
-    <div class="container form-layout">
-
-        <div class="form-side-content reveal">
-            <img src="{% static 'assets/images/logo.png' %}" alt="Prajapati Foundation Logo" class="edu-form-logo">
-            <h2>Student Help Request Form</h2>
-            <p>
-                If you need help related to studies, scholarships, career guidance, exam preparation,
-                college selection, or educational planning, fill out this form. Our team will review your
-                request and try to guide you in the best possible way.
-            </p>
-
-            <div class="mini-points">
-                <div class="mini-point">✔ Scholarship guidance support</div>
-                <div class="mini-point">✔ Career and course direction</div>
-                <div class="mini-point">✔ Help for students in need</div>
-                <div class="mini-point">✔ Trusted community guidance</div>
-            </div>
-        </div>
-
-        <div class="student-form-card reveal">
-            <form method="POST">
-                {% csrf_token %}
-
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Full Name" required>
-                </div>
-
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Email Address">
-                </div>
-
-                <div class="form-group">
-                    <input type="tel" name="phone" placeholder="Phone Number" required>
-                </div>
-
-                <div class="form-group">
-                    <input type="text" name="city" placeholder="City" required>
-                </div>
-
-                <div class="form-group">
-                    <input type="text" name="education_level" placeholder="Education Level (e.g. Class 12 / B.Tech / B.Pharm)" required>
-                </div>
-
-                <div class="form-group">
-                    <input type="text" name="help_type" placeholder="Type of Help Needed" required>
-                </div>
-
-                <div class="form-group">
-                    <textarea name="message" placeholder="Explain your education problem or support request" required></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Submit Request</button>
-            </form>
-        </div>
-    </div>
-</section>
-
+<!-- SUCCESS POPUP -->
 {% if messages %}
 <div class="success-popup" id="successPopup">
-    <div class="success-box">
-        <div class="popup-icon">✅</div>
-        <h3>Request Submitted Successfully</h3>
-        <p>Your education help request has been received. Our team will connect with you soon.</p>
-        <button type="button" onclick="closePopup()">OK</button>
-    </div>
+  <div class="success-box">
+    <div class="popup-icon">✅</div>
+    <h3>Request Submit Ho Gayi!</h3>
+    <p>Aapki education help request humein mil gayi. Hamari team jald aapse sampark karegi.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('successPopup').style.display='none'">
+      OK, Shukriya!
+    </button>
+  </div>
 </div>
 {% endif %}
-
-<script src="{% static 'assets/js/education.js' %}"></script>
 
 {% endblock %}

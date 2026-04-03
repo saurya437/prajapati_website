@@ -4,6 +4,9 @@ from .models import GalleryImage, Volunteer
 from .models import StudentHelp
 from .models import ContactMessage
 from .models import Donation
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
 from .models import News
 import re
 def clean_html(text):
@@ -138,26 +141,27 @@ def contact(request):
 
 
 def donation(request):
+    donors = Donation.objects.filter(show_public=True).order_by('-created')[:12]
+    return render(request, "pages/donation.html", {
+        "donors": donors
+    })
 
-    if request.method == "POST":
+@csrf_exempt
+def donation_save(request):
+    if request.method != "POST":
+        return JsonResponse({"ok": False, "error": "Invalid request"}, status=400)
 
-        name = request.POST.get("name")
-        email = request.POST.get("email")
-        phone = request.POST.get("phone")
-        amount = request.POST.get("amount")
+    data = json.loads(request.body.decode("utf-8"))
 
-        Donation.objects.create(
-            name=name,
-            email=email,
-            phone=phone,
-            amount=amount
-        )
+    Donation.objects.create(
+        name=data.get("name", "").strip() or "Anonymous",
+        email=data.get("email", "").strip(),
+        amount=int(data.get("amount", 0)),
+        payment_id=data.get("payment_id", ""),
+        show_public=True
+    )
 
-        messages.success(request,"Donation submitted successfully")
-
-        return redirect("donation")
-
-    return render(request,"pages/donation.html")
+    return JsonResponse({"ok": True})
 
 def news(request):
 

@@ -1,50 +1,35 @@
-gsap.from(".hero-content h1",{
-y:40,
-opacity:0,
-duration:1
-})
+/* ============================================================
+   ANIMATION.JS — GSAP entry animations
+   Only runs if GSAP is loaded; safe on all pages.
+   ============================================================ */
 
-gsap.from(".hero-content p",{
-y:40,
-opacity:0,
-delay:.3,
-duration:1
-})
+(function () {
+  if (typeof gsap === 'undefined') return;
 
-gsap.from(".feature-card",{
-y:40,
-opacity:0,
-stagger:.2,
-duration:1
-})
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+  /* ── Navbar slide in ── */
+  gsap.from('#navbar', {
+    y: -60,
+    opacity: 0,
+    duration: 0.7,
+    ease: 'power2.out'
+  });
 
-menuToggle.onclick = () => {
+  /* ── Hero content (home page) ── */
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) {
+    gsap.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.6, delay: 0.2 });
+    gsap.from('.hero h1',      { y: 28, opacity: 0, duration: 0.7, delay: 0.35 });
+    gsap.from('.hero-sub',     { y: 20, opacity: 0, duration: 0.6, delay: 0.50 });
+    gsap.from('.hero-actions', { y: 18, opacity: 0, duration: 0.6, delay: 0.65 });
+    gsap.from('.hero-stats',   { y: 16, opacity: 0, duration: 0.6, delay: 0.80 });
+  }
 
-navLinks.classList.toggle("active");
+  /* ── Page hero (inner pages) ── */
+  const pageHero = document.querySelector('.page-hero .container');
+  if (pageHero) {
+    gsap.from('.page-hero .tag', { y: 16, opacity: 0, duration: 0.5, delay: 0.1 });
+    gsap.from('.page-hero h1',   { y: 24, opacity: 0, duration: 0.6, delay: 0.25 });
+    gsap.from('.page-hero p',    { y: 16, opacity: 0, duration: 0.5, delay: 0.40 });
+  }
 
-};
-
-
-/* navbar animation */
-
-gsap.from(".navbar",{
-
-y:-60,
-opacity:0,
-duration:1
-
-});
-
-
-/* footer animation */
-
-gsap.from(".footer",{
-
-y:50,
-opacity:0,
-duration:1,
-scrollTrigger:".footer"
-
-});
+})();

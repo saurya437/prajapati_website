@@ -16,6 +16,7 @@ urlpatterns = [
     path("contact/",views.contact,name="contact"),
     path("donation/",views.donation,name="donation"),
     path("news/",views.news,name="news"),
+    path("donation/save/", views.donation_save, name="donation_save"),
 ]
 
 

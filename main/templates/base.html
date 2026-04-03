@@ -1,40 +1,65 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="hi">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4332">
+  <title>{% block title %}Prajapati Foundation{% endblock %}</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>{% block title %}Prajapati Foundation{% endblock %}</title>
+  <!-- Core CSS only -->
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
 
-<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
-<link rel="stylesheet" href="{% static 'assets/css/home.css' %}">
-<link rel="stylesheet" href="{% static 'assets/css/join.css' %}">
-<link rel="stylesheet" href="{% static 'assets/css/about.css' %}">
-<link rel="stylesheet" href="{% static 'assets/css/volunteers.css' %}"> 
-<link rel="stylesheet" href="{% static 'assets/css/gallery.css' %}">
+  <!-- Page-specific CSS -->
+  {% block extra_css %}{% endblock %}
 
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
+  <!-- GSAP (deferred) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 </head>
-
 <body>
 
+<!-- ═══════════════════════════════════════════
+     TOP NAVBAR
+════════════════════════════════════════════ -->
 {% include 'components/navbar.html' %}
 
-{% block content %}
 
-{% endblock %}
+<!-- ═══════════════════════════════════════════
+     PAGE CONTENT
+════════════════════════════════════════════ -->
+<main id="main-content">
+  {% block content %}{% endblock %}
+</main>
 
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
 {% include 'components/footer.html' %}
 
-<script src="{% static 'assets/js/animation.js' %}"></script>
-<script src="{% static 'assets/js/navbar.js' %}"></script>
-</body>
 
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script src="{% static 'assets/js/navbar.js' %}" defer></script>
+<script src="{% static 'assets/js/animation.js' %}" defer></script>
+
+<!-- Reveal on scroll (global) -->
+<script>
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
 </html>

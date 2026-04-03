@@ -3,125 +3,154 @@
 
 {% block title %}Contact | Prajapati Foundation{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/contact.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<link rel="stylesheet" href="{% static 'assets/css/contact.css' %}">
-
-<section class="contact-section">
-
-<div class="container contact-layout">
-
-<!-- LEFT CONTENT -->
-
-<div class="contact-content">
-
-<h1>Contact Prajapati Foundation</h1>
-
-<div class="contact-cards">
-
-<div class="info-card">
-
-<h3>Student Support</h3>
-
-<p>Guidance for education, scholarships and career planning.</p>
-
-</div>
-
-<div class="info-card">
-
-<h3>Community Programs</h3>
-
-<p>Participate in social and community development initiatives.</p>
-
-</div>
-
-<div class="info-card">
-
-<h3>Volunteer Opportunities</h3>
-
-<p>Join Prajapati Foundation and contribute to society.</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- FORM -->
-
-<div class="contact-form-card">
-
-<img src="{% static 'assets/images/logo.png' %}" class="contact-logo">
-
-<h2>Contact Us</h2>
-
-<form method="POST">
-
-{% csrf_token %}
-
-<input type="text" name="name" placeholder="Full Name" required>
-
-<input type="email" name="email" placeholder="Email">
-
-<input type="tel" name="phone" placeholder="Phone">
-
-<input type="text" name="subject" placeholder="Subject">
-
-<textarea name="message" placeholder="Your Message"></textarea>
-
-<button type="submit">Send Message</button>
-
-</form>
-
-</div>
-
-</div>
-
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="tag">Get In Touch</span>
+    <h1>Humse Sampark Karein</h1>
+    <p>Koi bhi sawaal, sujhaav ya madad ke liye hum hamesha available hain.</p>
+  </div>
 </section>
 
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Info cards -->
+      <div class="contact-info-cards reveal">
+
+        <div class="contact-info-card">
+          <div class="cic-icon">🎓</div>
+          <div class="cic-body">
+            <h4>Student Support</h4>
+            <p>Education, scholarship aur career planning ke liye guidance.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="cic-icon">🏡</div>
+          <div class="cic-body">
+            <h4>Community Programs</h4>
+            <p>Samajik development initiatives mein participate karein.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="cic-icon">🤝</div>
+          <div class="cic-body">
+            <h4>Volunteer Opportunities</h4>
+            <p>Join Prajapati Foundation aur contribute to society.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="cic-icon">📞</div>
+          <div class="cic-body">
+            <h4>Direct Contact</h4>
+            <p>Awadhesh Kumar — <a href="tel:9839882438" style="color:var(--green-700);font-weight:600">9839882438</a></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card reveal">
+        <img src="{% static 'assets/images/logo.png' %}" class="form-logo" alt="Logo">
+        <h2>Sandesh Bhejein</h2>
+
+        <form method="POST" class="contact-form" autocomplete="on">
+          {% csrf_token %}
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c_name">Full Name *</label>
+              <input class="input-field" type="text" id="c_name" name="name"
+                     placeholder="Aapka naam" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c_phone">Phone *</label>
+              <input class="input-field" type="tel" id="c_phone" name="phone"
+                     placeholder="Mobile number" required autocomplete="tel"
+                     inputmode="tel">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="c_email">Email</label>
+            <input class="input-field" type="email" id="c_email" name="email"
+                   placeholder="Email address" autocomplete="email"
+                   inputmode="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="c_subject">Subject *</label>
+            <input class="input-field" type="text" id="c_subject" name="subject"
+                   placeholder="Vishay kya hai?" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="c_message">Message *</label>
+            <textarea class="input-field" id="c_message" name="message"
+                      placeholder="Apni baat likhein..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Send Message ✉️
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <!-- SOCIAL LINKS -->
-
-<section class="contact-social">
-
-<h2>Connect With Us</h2>
-
-<div class="social-links">
-
-<a href="mailto:info@prajapatifoundation.org">Mail</a>
-
-<a href="https://instagram.com" target="_blank">Instagram</a>
-
-<a href="https://facebook.com" target="_blank">Facebook</a>
-
-<a href="https://wa.me/919839882438" target="_blank">WhatsApp</a>
-
-</div>
-
+<section class="social-section">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <span class="tag">Follow Us</span>
+      <h2>Hamare Saath Judein</h2>
+    </div>
+    <div class="social-grid reveal">
+      <a href="mailto:info@prajapatifoundation.org" class="social-card sc-mail">
+        <span class="s-icon">✉️</span>
+        <span>Email</span>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-card sc-instagram">
+        <span class="s-icon">📸</span>
+        <span>Instagram</span>
+      </a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="social-card sc-facebook">
+        <span class="s-icon">👥</span>
+        <span>Facebook</span>
+      </a>
+      <a href="https://wa.me/919839882438" target="_blank" rel="noopener" class="social-card sc-whatsapp">
+        <span class="s-icon">💬</span>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
 </section>
 
-
+<!-- SUCCESS POPUP -->
 {% if messages %}
-
-<div class="popup">
-
-<div class="popup-box">
-
-<h3>Message Sent</h3>
-
-<p>Thank you for contacting us.</p>
-
-<button onclick="this.parentElement.parentElement.style.display='none'">
-
-OK
-
-</button>
-
+<div class="contact-popup" id="contactPopup">
+  <div class="success-box">
+    <div class="popup-icon">✅</div>
+    <h3>Message Bhej Diya!</h3>
+    <p>Aapka sandesh humein mil gaya. Hum jald hi aapse sampark karenge.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('contactPopup').style.display='none'">
+      OK
+    </button>
+  </div>
 </div>
-
-</div>
-
 {% endif %}
 
 {% endblock %}

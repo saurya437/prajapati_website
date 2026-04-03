@@ -1,25 +1,18 @@
-document.addEventListener("DOMContentLoaded", function(){
+/* ============================================================
+   HOME.JS — Hero image slider
+   ============================================================ */
 
-const slides=document.querySelectorAll(".slide")
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  if (slides.length <= 1) return;
 
-let index=0
+  let current = 0;
 
-function changeSlide(){
+  function nextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }
 
-slides.forEach(slide=>slide.classList.remove("active"))
-
-slides[index].classList.add("active")
-
-index++
-
-if(index>=slides.length){
-
-index=0
-
-}
-
-}
-
-setInterval(changeSlide,4000)
-
-})
+  setInterval(nextSlide, 5000);
+})();

@@ -1,130 +1,161 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Join Us | Prajapati Foundation{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/join.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<section class="join-section">
-
-<div class="join-wrapper">
-
-<!-- LEFT CONTENT -->
-
-<div class="join-content">
-
-<img src="{% static 'assets/images/logo.png' %}" class="join-logo">
-
-<h2>Join Prajapati Foundation</h2>
-
-<p>
-
-Become part of a mission that empowers Prajapati
-community through education, artisan support and
-social unity.
-
-</p>
-
-</div>
-
-
-<!-- FORM -->
-
-<div class="join-card">
-
-<form method="POST" enctype="multipart/form-data">
-
-{% csrf_token %}
-
-<div class="input-box">
-
-<input type="text" name="name" required>
-
-<label>Full Name</label>
-
-</div>
-
-
-<div class="input-box">
-
-<input type="email" name="email">
-
-<label>Email Address</label>
-
-</div>
-
-
-<div class="input-box">
-
-<input type="tel" name="phone">
-
-<label>Phone Number</label>
-
-</div>
-
-
-<div class="input-box">
-
-<input type="text" name="city">
-
-<label>Your City</label>
-
-</div>
-
-
-<div class="input-box">
-
-<textarea name="contribution"></textarea>
-
-<label>How do you want to contribute?</label>
-
-</div>
-
-
-<div class="photo-upload">
-
-<label>Upload Photo</label>
-
-<input type="file" name="photo" id="photoInput">
-
-<img id="preview">
-
-</div>
-
-
-<button type="submit" class="join-btn">
-
-Submit Application
-
-</button>
-
-</form>
-
-</div>
-
-</div>
-
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="tag">Volunteer</span>
+    <h1>Hamare Saath Judein</h1>
+    <p>Prajapati Foundation ka hissa banein aur apne samaj ke liye kuch khaas karein.</p>
+  </div>
 </section>
 
+<!-- JOIN SECTION -->
+<section class="join-section">
+  <div class="container">
+    <div class="join-layout">
 
+      <!-- Side content -->
+      <div class="join-side reveal">
+        <img src="{% static 'assets/images/logo.png' %}" class="join-logo" alt="Logo">
+        <h2>Volunteer Kyun Banein?</h2>
+        <p>
+          Prajapati Foundation ek mission hai jo sirf tab safal hoga jab hamare samaj ke log
+          saath aakar apna yogdaan dein. Aapka har chhota kadam ek bada badlaav la sakta hai.
+        </p>
+        <div class="why-join">
+          <div class="why-item">
+            <span class="why-icon">🎓</span>
+            <div class="why-body">
+              <h4>Students ki Madad Karein</h4>
+              <p>Apni knowledge se nayi peedhi ko guide karein.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">🏺</span>
+            <div class="why-body">
+              <h4>Kala Sanrakshan</h4>
+              <p>Kumhar parampara ko zinda rakhne mein haath bataaein.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">🤝</span>
+            <div class="why-body">
+              <h4>Community Building</h4>
+              <p>Events aur programs mein participate karke samaj joдein.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-icon">💰</span>
+            <div class="why-body">
+              <h4>Donation Drive</h4>
+              <p>Fundraising campaigns mein apna role nibhaaein.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <!-- Form -->
+      <div class="join-form-card reveal">
+        <h3>Application Form</h3>
+        <form method="POST" enctype="multipart/form-data" class="join-form" autocomplete="on">
+          {% csrf_token %}
+
+          <div class="join-form-row">
+            <div class="form-group">
+              <label class="form-label" for="j_name">Full Name *</label>
+              <input class="input-field" type="text" id="j_name" name="name"
+                     placeholder="Aapka poora naam" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="j_phone">Phone *</label>
+              <input class="input-field" type="tel" id="j_phone" name="phone"
+                     placeholder="Mobile number" autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="join-form-row">
+            <div class="form-group">
+              <label class="form-label" for="j_email">Email</label>
+              <input class="input-field" type="email" id="j_email" name="email"
+                     placeholder="Email address" autocomplete="email" inputmode="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="j_city">City *</label>
+              <input class="input-field" type="text" id="j_city" name="city"
+                     placeholder="Aapka shahar" required autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="j_contribution">Aap Kaise Contribute Karna Chahte Hain? *</label>
+            <textarea class="input-field" id="j_contribution" name="contribution"
+                      placeholder="Teaching / Events / Fundraising / Social Media..." required></textarea>
+          </div>
+
+          <!-- Photo upload -->
+          <div class="form-group">
+            <label class="form-label">Photo Upload</label>
+            <label class="photo-upload-area" for="j_photo" id="photoLabel">
+              <div style="font-size:28px">📷</div>
+              <p class="photo-upload-hint">Tap to upload your photo (optional)</p>
+              <input type="file" id="j_photo" name="photo" accept="image/*">
+            </label>
+            <div class="photo-preview-wrap" id="previewWrap">
+              <img class="photo-preview" id="photoPreview" src="" alt="Preview">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Submit Application 🙌
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS POPUP -->
 {% if messages %}
-
-<div class="success-popup" id="successPopup">
-
-<div class="popup-box">
-
-<h3>🎉 Application Submitted</h3>
-
-<p>Thank you for joining Prajapati Foundation.</p>
-
-<button onclick="closePopup()">Close</button>
-
+<div class="join-popup" id="joinPopup">
+  <div class="success-box">
+    <div class="popup-icon">🎉</div>
+    <h3>Application Submit Ho Gayi!</h3>
+    <p>Shukriya! Aapki application Prajapati Foundation ko mil gayi. Hum jald sampark karenge.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('joinPopup').style.display='none'">
+      Dhanyavaad!
+    </button>
+  </div>
 </div>
-
-</div>
-
 {% endif %}
 
+{% endblock %}
 
-<script src="{% static 'assets/js/join.js' %}"></script>
+{% block extra_js %}
+<script>
+(function(){
+  const input    = document.getElementById('j_photo');
+  const preview  = document.getElementById('photoPreview');
+  const wrap     = document.getElementById('previewWrap');
+  const label    = document.getElementById('photoLabel');
+  if(!input) return;
 
+  input.addEventListener('change', function(){
+    const file = this.files[0];
+    if(!file) return;
+    preview.src = URL.createObjectURL(file);
+    wrap.style.display  = 'flex';
+    label.style.display = 'none';
+  });
+})();
+</script>
 {% endblock %}
